@@ -1,2 +1,6 @@
 modules = ["python-3.12"]
-run = "pip install -q python-can && python demo_replit.py"
+run = "pip install -q python-can paho-mqtt flask && python demo_dashboard.py"
+
+[[ports]]
+localPort = 5000
+externalPort = 80

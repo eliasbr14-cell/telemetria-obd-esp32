@@ -78,8 +78,15 @@ pip install python-can
 python demo_replit.py                    # 32 s, falha injetada aos 12 s
 ```
 
-No [Replit](https://replit.com): **Create App → Import from GitHub**, cole o endereço deste repositório e clique
-em **Run** (o arquivo `.replit` já configura o comando).
+Para ver o **dashboard** funcionando com a ECU simulada, também sem broker MQTT:
+
+```
+pip install python-can paho-mqtt flask
+python demo_dashboard.py                 # abre em http://localhost:5000; falha P0300 aos 25 s
+```
+
+No [Replit](https://replit.com): **Create App → Import from GitHub** e cole o endereço deste repositório. O botão
+**Run** abre o dashboard no Preview; a versão de terminal roda na aba **Shell** com `python demo_replit.py`.
 
 ## 1. Simulação completa no computador (sem ESP32)
 
