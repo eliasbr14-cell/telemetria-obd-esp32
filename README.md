@@ -67,6 +67,20 @@ figuras_src/                 fontes HTML/SVG dos diagramas
 
 Os gráficos do TCC são gerados com `python software/graficos.py`.
 
+## Demonstração rápida (Replit ou qualquer computador)
+
+Sem ESP32 e sem broker MQTT: `demo_replit.py` roda o teste do núcleo do firmware (se houver `g++`) e
+liga a ECU simulada ao leitor OBD-II num barramento CAN virtual, mostrando os parâmetros em tempo real e a
+detecção da falha P0300.
+
+```
+pip install python-can
+python demo_replit.py                    # 32 s, falha injetada aos 12 s
+```
+
+No [Replit](https://replit.com): **Create App → Import from GitHub**, cole o endereço deste repositório e clique
+em **Run** (o arquivo `.replit` já configura o comando).
+
 ## 1. Simulação completa no computador (sem ESP32)
 
 1. Instale o Python 3.10 ou mais novo e o broker [Mosquitto](https://mosquitto.org/download/).
