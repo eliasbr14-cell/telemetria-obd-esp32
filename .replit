@@ -4,3 +4,8 @@ run = "pip install -q python-can paho-mqtt flask && python demo_dashboard.py"
 [[ports]]
 localPort = 5000
 externalPort = 80
+
+[deployment]
+deploymentTarget = "autoscale"
+build = ["pip", "install", "python-can", "paho-mqtt", "flask"]
+run = ["python", "demo_dashboard.py"]

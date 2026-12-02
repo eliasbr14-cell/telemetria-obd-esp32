@@ -4,7 +4,7 @@ Liga a ECU simulada ao leitor OBD-II no barramento CAN virtual e entrega cada me
 direto ao servidor (o mesmo de software/servidor.py: SQLite + API + dashboard), no lugar
 do broker MQTT. Abra a página na porta 5000 (no Replit, ela aparece no Preview).
 
-Uso:  python demo_dashboard.py                 (falha P0300 aos 25 s)
+Uso:  python demo_dashboard.py                 (falha P0300 aos 25 s de cada ciclo de 60 s)
       python demo_dashboard.py --falha-em 10
 """
 import argparse
@@ -56,7 +56,17 @@ def simular(broker, falha_em, atraso_ms):
     bus_leitor = can.Bus(interface="virtual", channel="obd", receive_own_messages=False)
     modelo = ModeloVeiculo(duracao_ciclo_s=60.0)
     ECUSimulada(bus_ecu, modelo, atraso_ms=atraso_ms).start()
-    threading.Timer(falha_em, modelo.injetar_dtc, args=["P0300"]).start()
+
+    def ciclo_falha():
+        # a cada ciclo de 60 s: falha acende em `falha_em` e é apagada no fim do ciclo,
+        # para quem abrir o painel a qualquer momento ver a luz de injeção acender
+        while True:
+            time.sleep(falha_em)
+            modelo.injetar_dtc("P0300")
+            time.sleep(max(1.0, 60.0 - falha_em))
+            modelo.apagar_dtcs()
+
+    threading.Thread(target=ciclo_falha, daemon=True).start()
     executar_ciclos(LeitorOBD(bus_leitor), broker, "telemetria/demo", duracao_s=24 * 3600)
 
 
@@ -71,7 +81,7 @@ def main():
     assinantes = []
     threading.Thread(target=simular, args=(BrokerInterno(arm, assinantes), a.falha_em, a.atraso_ecu_ms),
                      daemon=True).start()
-    print(f"Simulação rodando; falha P0300 aos {a.falha_em:.0f} s.")
+    print(f"Simulação rodando; falha P0300 aos {a.falha_em:.0f} s de cada ciclo de 60 s.")
     print(f"Dashboard em http://localhost:{a.porta}", flush=True)
     criar_app(arm, assinantes).run(host="0.0.0.0", port=a.porta, threaded=True)
 
