@@ -1,0 +1,2 @@
+modules = ["python-3.12"]
+run = "pip install -q python-can && python demo_replit.py"
