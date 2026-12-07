@@ -65,6 +65,7 @@ def simular(broker, falha_em, atraso_ms):
             modelo.injetar_dtc("P0300")
             time.sleep(max(1.0, 60.0 - falha_em))
             modelo.apagar_dtcs()
+            modelo.estado.nivel_combustivel = 62.0   # demo contínua: tanque não chega a zero
 
     threading.Thread(target=ciclo_falha, daemon=True).start()
     executar_ciclos(LeitorOBD(bus_leitor), broker, "telemetria/demo", duracao_s=24 * 3600)
